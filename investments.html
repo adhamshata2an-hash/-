@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفرص الاستثمارية - منصة الاستثمار القومي</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/investments.css">
+</head>
+<body>
+
+    <!-- ===== نافبار بسيط ===== -->
+    <nav class="investments-navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>منصة الاستثمار القومي</span>
+            </div>
+            <div class="nav-links">
+                <a href="welcome.html">
+                    <i class="fas fa-home"></i>
+                    الرئيسية
+                </a>
+                <a href="investments.html" class="active">
+                    <i class="fas fa-chart-pie"></i>
+                    الفرص الاستثمارية
+                </a>
+                <a href="map.html">
+                    <i class="fas fa-map-marked-alt"></i>
+                    خريطة المشاريع
+                </a>
+            </div>
+            <div class="user-menu" id="userMenu"></div>
+        </div>
+    </nav>
+
+    <!-- ===== عنوان الصفحة ===== -->
+    <header class="investments-header">
+        <div class="container">
+            <h1>الفرص الاستثمارية المتاحة</h1>
+            <p>استعرض أفضل الفرص الاستثمارية في مشروعات مصر القومية واختر ما يناسبك</p>
+        </div>
+    </header>
+
+    <!-- ===== الفلاتر ===== -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-box">
+                    <label>المحافظة</label>
+                    <select id="governorateFilter">
+                        <option value="all">كل المحافظات</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <label>القطاع</label>
+                    <select id="sectorFilter">
+                        <option value="all">كل القطاعات</option>
+                        <option value="صناعة">صناعة</option>
+                        <option value="زراعة">زراعة</option>
+                        <option value="سياحة">سياحة</option>
+                        <option value="طاقة">طاقة</option>
+                        <option value="صحة">صحة</option>
+                        <option value="خدمات">خدمات</option>
+                        <option value="نقل">نقل</option>
+                        <option value="بيئة">بيئة</option>
+                        <option value="مرافق">مرافق</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <label>ترتيب حسب</label>
+                    <select id="sortFilter">
+                        <option value="default">الأحدث</option>
+                        <option value="roi">العائد (الأعلى)</option>
+                        <option value="investment">حجم الاستثمار</option>
+                        <option value="min">الحد الأدنى</option>
+                    </select>
+                </div>
+                <button class="reset-filters" onclick="resetFilters()">
+                    <i class="fas fa-redo-alt"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== المشاريع الاستثمارية ===== -->
+    <main class="investments-main">
+        <div class="container">
+            <div class="investments-grid" id="investmentsGrid">
+                <!-- هنا هتتحط الكروت من الجافاسكريبت -->
+            </div>
+            <div class="loading-spinner" id="loadingSpinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== سكربتات ===== -->
+    <script src="js/data.js"></script>
+    <script src="js/projects-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/investments.js"></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(15,23,42,0.8);
+  position: fixed;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Language Switch */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.switch {
+  width: 45px;
+  height: 22px;
+  background: #1e293b;
+  border-radius: 20px;
+  position: relative;
+}
+
+.switch::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: #38bdf8;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  transition: 0.3s;
+}
+
+/* Intro */
+.intro {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #0f172a, #020617);
+}
+
+.intro-content {
+  text-align: center;
+  max-width: 700px;
+  animation: fadeUp 1.5s ease;
+}
+
+.intro h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.intro p {
+  font-size: 18px;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.main-btn {
+  padding: 14px 40px;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #38bdf8;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Projects Header */
+.projects-header {
+  padding: 140px 20px 60px;
+  text-align: center;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+}
+
+.projects-header h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.projects-header p {
+  opacity: 0.85;
+  font-size: 18px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.filters select {
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: none;
+  background: #1e293b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Projects Grid */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 40px 60px 80px;
+}
+
+/* Project Card */
+.project-card {
+  background: #020617;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transition: 0.4s;
+}
+
+.project-card:hover {
+  transform: translateY(-12px);
+}
+
+/* Image Compare */
+.img-box {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.img-box img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s;
+}
+
+.img-box img.after {
+  clip-path: inset(0 0 0 100%);
+}
+
+.project-card:hover img.after {
+  clip-path: inset(0 0 0 0);
+}
+
+.project-card:hover img.before {
+  transform: scale(1.1);
+}
+
+/* Card Info */
+.card-info {
+  padding: 20px;
+}
+
+.card-info h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+.card-info p {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 5px;
+}
+/* Map Page */
+.map-header {
+  text-align: center;
+  padding: 50px 20px 30px;
+  background: linear-gradient(to left, #020617, #1e293b);
+  color: white;
+}
+
+.map-header h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.map-header p {
+  opacity: 0.85;
+  font-size: 16px;
+}
+
+/* Map Container */
+#map {
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+}
+
+/* Leaflet Popup Custom */
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  background: #020617;
+  color: white;
+}
+
+.leaflet-popup-content h3 {
+  margin-bottom: 6px;
+  color: #38bdf8;
+}
+
+.leaflet-popup-content p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+.projects-panel {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 400px;
+  height: 100vh;
+  background: #020617;
+  color: white;
+  padding: 30px;
+  z-index: 9999;
+  transition: 0.4s ease;
+  overflow-y: auto;
+}
+
+.projects-panel.active {
+  right: 0;
+}
+
+.close-panel {
+  background: none;
+  color: white;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+}
+
+.projects-panel h2 {
+  margin-top: 20px;
+  color: #38bdf8;
+}
+
+.projects-panel ul {
+  margin-top: 20px;
+  padding-right: 20px;
+}
+
+.projects-panel li {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.details-btn {
+  display: block;
+  margin-top: 30px;
+  background: #38bdf8;
+  color: black;
+  padding: 12px;
+  text-align: center;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+/* ===============================
+   ستايل ناف بار فشخ بسيط
+   روابط: المشاريع - الخريطة
+   =============================== */
+
+/* ستايل الجسم العام */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f0f5;
+}
+
+/* الناف بار */
+nav {
+    background: linear-gradient(90deg, #4a00e0, #2d7be2); /* ألوان متدرجة */
+    padding: 12px 25px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    justify-content: center;
+}
+
+/* قائمة الروابط */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+/* روابط الناف بار */
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* خط أصفر تحت الرابط عند المرور عليه */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffdd59; /* خط أصفر */
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+/* تأثير hover */
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+nav ul li a:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+/* Governorate minimal dot */
+.gov-dot div {
+  width: 8px;
+  height: 8px;
+  background: #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+/* Popup style */
+.popup {
+  font-family: 'Roboto', sans-serif;
+  min-width: 180px;
+}
+
+.popup h3 {
+  margin-bottom: 8px;
+  color: #0a3d62;
+}
+
+.popup p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.popup button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #1e90ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup button:hover {
+  background: #0a3d62;
+}
+.timeline {
+  padding: 60px 20px;
+  background: #f9fafb;
+}
+
+.timeline h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.timeline-item {
+  border-left: 4px solid #1e90ff;
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+
+.timeline-item span {
+  font-weight: bold;
+  color: #1e90ff;
+}
+body {
+  font-family: "Cairo", sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+}
+
+.gov-hero {
+  background: linear-gradient(135deg, #0a3d62, #1e90ff);
+  color: white;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.gov-hero h1 {
+  font-size: 48px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.stat {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.projects {
+  padding: 40px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.project-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.project-card .info {
+  padding: 15px;
+}
+
+.timeline {
+  padding: 40px;
+}
+
+.timeline-item {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border-left: 5px solid #1e90ff;
+}

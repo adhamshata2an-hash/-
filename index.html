@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الاستثمار القومي - مصر</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="index-page">
+    
+    <!-- ===== هيدر بسيط ===== -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>منصة الاستثمار القومي</h1>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ===== الصفحة الرئيسية ===== -->
+    <main class="auth-main">
+        <div class="container">
+            <div class="auth-split">
+                
+                <!-- ===== الجانب الأيمن - الترحيب ===== -->
+                <div class="auth-hero">
+                    <div class="hero-badge">
+                        <i class="fas fa-flag"></i>
+                        <span>مشروعات مصر ٢٠٢٦</span>
+                    </div>
+                    
+                    <h1>
+                        استثمر في<br>
+                        <span>مستقبل مصر</span>
+                    </h1>
+                    
+                    <p>
+                        أكثر من ٣٠ مشروع قومي في مختلف القطاعات بانتظار استثمارك<br>
+                        عوائد تبدأ من ٢٠٪ وفرص استثمارية مضمونة
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">٣٠+</span>
+                            <span class="stat-label">مشروع</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">١٠</span>
+                            <span class="stat-label">قطاعات</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">٢٧</span>
+                            <span class="stat-label">محافظة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="features-mini">
+                        <div class="feature-mini">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>موثوقة ومعتمدة</span>
+                        </div>
+                        <div class="feature-mini">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>عائد ٢٠٪ سنوياً</span>
+                        </div>
+                        <div class="feature-mini">
+                            <i class="fas fa-bolt"></i>
+                            <span>إجراءات سريعة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== الجانب الأيسر - الفورم ===== -->
+                <div class="auth-card-wrapper">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h2>بوابة المستثمرين</h2>
+                            <p>سجل دخولك أو أنشئ حساب جديد</p>
+                        </div>
+                        
+                        <!-- التبويبات -->
+                        <div class="auth-tabs">
+                            <button id="loginTab" class="auth-tab active" onclick="switchAuthTab('login')">
+                                <i class="fas fa-sign-in-alt"></i>
+                                تسجيل دخول
+                            </button>
+                            <button id="registerTab" class="auth-tab" onclick="switchAuthTab('register')">
+                                <i class="fas fa-user-plus"></i>
+                                مستثمر جديد
+                            </button>
+                        </div>
+                        
+                        <!-- ===== تسجيل دخول ===== -->
+                        <div id="loginForm" class="auth-form active">
+                            <form onsubmit="event.preventDefault(); loginUser()">
+                                <div class="auth-form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <div class="auth-input-group">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="loginEmail" placeholder="example@email.com" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="auth-form-group">
+                                    <label>كلمة المرور</label>
+                                    <div class="auth-input-group">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="auth-form-options">
+                                    <label class="auth-checkbox">
+                                        <input type="checkbox" id="rememberMe">
+                                        <span>تذكرني</span>
+                                    </label>
+                                    <a href="#" class="auth-forgot-link">نسيت كلمة المرور؟</a>
+                                </div>
+                                
+                                <button type="submit" class="auth-btn-submit">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    دخول
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- ===== مستثمر جديد ===== -->
+                        <div id="registerForm" class="auth-form">
+                            <form onsubmit="event.preventDefault(); registerUser()">
+                                <div class="auth-form-row">
+                                    <div class="auth-form-group">
+                                        <label>الاسم بالكامل</label>
+                                        <div class="auth-input-group">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="regName" placeholder="محمد عبدالله" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="auth-form-group">
+                                        <label>رقم الجوال</label>
+                                        <div class="auth-input-group">
+                                            <i class="fas fa-phone"></i>
+                                            <input type="tel" id="regPhone" placeholder="01234567890" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="auth-form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <div class="auth-input-group">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="regEmail" placeholder="investor@email.com" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="auth-form-row">
+                                    <div class="auth-form-group">
+                                        <label>نوع المستثمر</label>
+                                        <div class="auth-input-group">
+                                            <i class="fas fa-building"></i>
+                                            <select id="regType" required>
+                                                <option value="">اختر نوع المستثمر</option>
+                                                <option value="individual">مستثمر فردي</option>
+                                                <option value="company">شركة</option>
+                                                <option value="fund">صندوق استثماري</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="auth-form-group">
+                                        <label>رقم الهوية/السجل</label>
+                                        <div class="auth-input-group">
+                                            <i class="fas fa-id-card"></i>
+                                            <input type="text" id="regId" placeholder="رقم البطاقة أو السجل" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="auth-form-row">
+                                    <div class="auth-form-group">
+                                        <label>كلمة المرور</label>
+                                        <div class="auth-input-group">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="regPassword" placeholder="********" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="auth-form-group">
+                                        <label>تأكيد كلمة المرور</label>
+                                        <div class="auth-input-group">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="regConfirmPassword" placeholder="********" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="auth-form-group auth-terms">
+                                    <label class="auth-checkbox">
+                                        <input type="checkbox" id="agreeTerms" required>
+                                        <span>أوافق على <a href="#">الشروط والأحكام</a> و <a href="#">سياسة الخصوصية</a></span>
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="auth-btn-submit">
+                                    <i class="fas fa-user-plus"></i>
+                                    إنشاء حساب
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            <p>بوابة المستثمرين المعتمدة لـ <strong>مشروعات مصر القومية</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- ===== سكربتات ===== -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // التحقق من حالة المستخدم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                window.location.href = 'welcome.html';
+            }
+        });
+    </script>
+    
+</body>
+</html>

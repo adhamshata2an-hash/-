@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحافظة</title>
+  <link rel="stylesheet" href="css/governorate.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<!-- زر العودة -->
+<a href="map.html" class="back-btn">
+  <i class="fas fa-arrow-right"></i> العودة للخريطة
+</a>
+
+<!-- الهيدر -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="gov-badge">
+      <i class="fas fa-landmark"></i>
+    </div>
+    <h1 id="govName">محافظة <span id="govNameAr"></span></h1>
+    <p class="gov-en-name" id="govNameEn"></p>
+    <p class="gov-description" id="govDesc"></p>
+    <div class="gov-types" id="govTypes"></div>
+  </div>
+  <div class="hero-map" id="map"></div>
+</header>
+
+<!-- الإحصائيات -->
+<section class="stats-section">
+  <h2 class="section-title"><i class="fas fa-chart-line"></i> مؤشرات التنمية</h2>
+  <div class="stats-container">
+    <div class="stat-card" data-color="primary">
+      <div class="stat-icon">
+        <i class="fas fa-hard-hat"></i>
+      </div>
+      <h3 class="counter" data-target="0">0</h3>
+      <p>مشروع تنموي</p>
+      <div class="stat-progress">
+        <div class="progress-bar" data-width="85"></div>
+      </div>
+    </div>
+    
+    <div class="stat-card" data-color="secondary">
+      <div class="stat-icon">
+        <i class="fas fa-road"></i>
+      </div>
+      <h3 class="counter" data-target="0">0</h3>
+      <p>كيلومتر طرق</p>
+      <div class="stat-progress">
+        <div class="progress-bar" data-width="70"></div>
+      </div>
+    </div>
+    
+    <div class="stat-card" data-color="accent">
+      <div class="stat-icon">
+        <i class="fas fa-hospital"></i>
+      </div>
+      <h3 class="counter" data-target="0">0</h3>
+      <p>مركز صحي</p>
+      <div class="stat-progress">
+        <div class="progress-bar" data-width="90"></div>
+      </div>
+    </div>
+    
+    <div class="stat-card" data-color="success">
+      <div class="stat-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <h3 class="counter" data-target="0">0</h3>
+      <p>فرصة عمل</p>
+      <div class="stat-progress">
+        <div class="progress-bar" data-width="75"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- الإنجازات -->
+<section class="achievements-section">
+  <div class="section-header">
+    <h2 class="section-title"><i class="fas fa-trophy"></i> أبرز الإنجازات</h2>
+    <div class="year-filter">
+      <button class="year-btn active" data-year="all">الكل</button>
+      <button class="year-btn" data-year="2023">2023</button>
+      <button class="year-btn" data-year="2022">2022</button>
+      <button class="year-btn" data-year="2021">2021</button>
+    </div>
+  </div>
+  
+  <div class="achievements-grid" id="achievements"></div>
+</section>
+
+<!-- الخط الزمني -->
+<section class="timeline-section">
+  <h2 class="section-title"><i class="fas fa-history"></i> رحلة التنمية</h2>
+  <div class="timeline-container" id="timeline"></div>
+</section>
+
+<!-- مشروعات مماثلة -->
+<section class="related-section">
+  <h2 class="section-title"><i class="fas fa-building"></i> مشروعات قيد التنفيذ</h2>
+  <div class="projects-slider" id="relatedProjects">
+    <!-- سيتم إضافتها بالجافاسكريبت -->
+  </div>
+</section>
+
+<!-- الفوتر -->
+<footer class="gov-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <i class="fas fa-monument"></i>
+      <span>إنجازات مصر القومية</span>
+    </div>
+    <div class="footer-info">
+      <p>بيانات رسمية من وزارة التخطيط والتنمية الاقتصادية</p>
+      <p>© 2026 - جميع الحقوق محفوظة</p>
+      <p>made by Adham Shata</p>
+    </div>
+    <button class="share-btn">
+      <i class="fas fa-share-alt"></i> مشاركة الإنجازات
+    </button>
+  </div>
+</footer>
+
+<!-- السكربتات -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/governorate.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>

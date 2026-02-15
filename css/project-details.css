@@ -1,0 +1,610 @@
+/* ===== project-details.css - تصميم صفحة تفاصيل المشروع ===== */
+
+:root {
+    --primary: #0a1f44;
+    --primary-light: #1e3a6b;
+    --accent: #ff6b35;
+    --accent-light: #ff8c5a;
+    --white: #ffffff;
+    --gray-light: #f8fafc;
+    --gray: #e2e8f0;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--gray-light);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== نافبار ===== */
+.project-navbar {
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.project-navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.logo span {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a:hover {
+    background: var(--gray-light);
+    color: var(--primary);
+}
+
+.nav-links a.active {
+    background: var(--primary);
+    color: white;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gray-light);
+    padding: 8px 20px;
+    border-radius: 40px;
+}
+
+.user-info i {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.user-info span {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.btn-logout {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: #d32f2f;
+    transform: translateY(-2px);
+}
+
+/* ===== زر العودة ===== */
+.back-button {
+    background: transparent;
+    border: 2px solid var(--gray);
+    color: var(--text-light);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* ===== محتوى المشروع ===== */
+.project-details-main {
+    padding: 40px 0 80px;
+}
+
+.project-content {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* ===== رأس المشروع ===== */
+.project-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.05"/></svg>');
+    background-size: cover;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.project-big-icon {
+    font-size: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    width: 120px;
+    height: 120px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-text h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.header-meta {
+    display: flex;
+    gap: 25px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.header-meta i {
+    color: var(--accent);
+    margin-left: 8px;
+}
+
+.status-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* ===== بطاقات الإحصائيات ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px;
+    background: var(--white);
+    border-bottom: 2px solid var(--gray);
+}
+
+.stat-card {
+    background: var(--gray-light);
+    padding: 25px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    font-size: 32px;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* ===== محتوى منتصف الصفحة ===== */
+.project-middle {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 40px;
+    background: var(--white);
+    border-bottom: 2px solid var(--gray);
+}
+
+/* القسم الأيمن */
+.project-description-section h2,
+.project-highlights-section h2 {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.project-description-section h2 i,
+.project-highlights-section h2 i {
+    color: var(--accent);
+}
+
+.project-description-section p {
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.highlights-list {
+    list-style: none;
+}
+
+.highlights-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray);
+    color: var(--text-light);
+}
+
+.highlights-list li i {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+/* القسم الأيسر */
+.project-sidebar {
+    background: var(--gray-light);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--gray);
+}
+
+.sidebar-item:last-child {
+    border-bottom: none;
+}
+
+.sidebar-item i {
+    font-size: 24px;
+    color: var(--accent);
+    width: 30px;
+}
+
+.sidebar-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-item span:first-child {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.sidebar-item span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* ===== قسم الاستثمار ===== */
+.investment-section {
+    padding: 40px;
+    background: linear-gradient(135deg, var(--gray-light), var(--white));
+}
+
+.investment-box {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.investment-box:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.investment-box h2 {
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.investment-box p {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.investment-details {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px 0;
+}
+
+.investment-detail {
+    text-align: center;
+}
+
+.investment-detail .label {
+    display: block;
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.investment-detail .value {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.investment-detail .value small {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.btn-invest {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-invest:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== قسم المستندات ===== */
+.documents-section {
+    padding: 40px;
+    background: var(--white);
+    border-top: 2px solid var(--gray);
+}
+
+.documents-section h2 {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.documents-section h2 i {
+    color: var(--accent);
+}
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.document-card {
+    background: var(--gray-light);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.document-card:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.document-card i {
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.document-card:hover i {
+    color: white;
+}
+
+.document-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.document-info span:first-child {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.document-info span:last-child {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* ===== متجاوب ===== */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .project-middle {
+        grid-template-columns: 1fr;
+    }
+    
+    .documents-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .project-navbar .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-text h1 {
+        font-size: 32px;
+    }
+    
+    .header-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .investment-details {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .documents-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-header {
+        padding: 30px 20px;
+    }
+    
+    .project-big-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
+    }
+    
+    .header-text h1 {
+        font-size: 28px;
+    }
+    
+    .stat-card h3 {
+        font-size: 24px;
+    }
+    
+    .btn-invest {
+        width: 100%;
+        justify-content: center;
+    }
+}

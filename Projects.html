@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشروعات الدولة القومية</title>
+  <link rel="stylesheet" href="css/Projects.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- شريط التنقل المحسن -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo-container">
+      <i class="fas fa-hard-hat logo-icon"></i>
+      <h1 class="logo">ابحث عن</h1>
+    </div>
+    
+    <div class="nav-controls">
+      <a href="map.html" class="nav-link">
+        <i class="fas fa-map"></i>
+        <span>خريطة المحافظات</span>
+      </a>
+      
+      <div class="lang-switch" id="langSwitch">
+        <span class="lang-option active" data-lang="ar">عربي</span>
+        <div class="switch"></div>
+        <span class="lang-option" data-lang="en">English</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- الهيدر المحسن -->
+<header class="projects-header">
+  <div class="header-content">
+    <div class="header-badge">
+      <i class="fas fa-trophy"></i>
+    </div>
+    <h2 id="projectsTitle">إنجازات على أرض الواقع</h2>
+    <p id="projectsDesc">
+      مقارنة حقيقية توضح الفرق قبل وبعد تنفيذ المشروعات القومية
+    </p>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="number" id="totalProjects">0</span>
+        <span class="label">مشروع قومي</span>
+      </div>
+      <div class="stat">
+        <span class="number" id="totalInvestment">0</span>
+        <span class="label">مليار جنيه استثمار</span>
+      </div>
+      <div class="stat">
+        <span class="number" id="totalJobs">0</span>
+        <span class="label">فرصة عمل</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- فلاتر محسنة -->
+<section class="filters-section">
+  <div class="filters-container">
+    <div class="filter-group">
+      <div class="filter-icon">
+        <i class="fas fa-filter"></i>
+      </div>
+      
+      <div class="filter-dropdown">
+        <select id="sectorFilter" class="styled-select">
+          <option value="all">كل القطاعات</option>
+          <option value="health">🏥 صحي</option>
+          <option value="education">🎓 تعليمي</option>
+          <option value="infra">🛣️ بنية تحتية</option>
+          <option value="transport">🚇 مواصلات</option>
+          <option value="housing">🏠 إسكان</option>
+          <option value="tourism">🏛️ سياحة</option>
+          <option value="industry">🏭 صناعي</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="filter-group">
+      <div class="filter-icon">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+      
+      <div class="filter-dropdown">
+        <select id="govFilter" class="styled-select">
+          <option value="all">كل المحافظات</option>
+          <!-- سيتم ملؤها بالجافاسكريبت -->
+        </select>
+      </div>
+    </div>
+    
+    <div class="filter-group">
+      <div class="filter-icon">
+        <i class="fas fa-sort-amount-down"></i>
+      </div>
+      
+      <div class="filter-dropdown">
+        <select id="sortFilter" class="styled-select">
+          <option value="newest">الأحدث أولاً</option>
+          <option value="oldest">الأقدم أولاً</option>
+          <option value="biggest">الأكبر استثماراً</option>
+          <option value="mostJobs">الأكثر فرص عمل</option>
+        </select>
+      </div>
+    </div>
+    
+    <button id="resetFilters" class="reset-btn">
+      <i class="fas fa-redo"></i> إعادة الضبط
+    </button>
+  </div>
+  
+  <div class="quick-filters">
+    <button class="quick-filter active" data-filter="all">الكل</button>
+    <button class="quick-filter" data-filter="health">صحة</button>
+    <button class="quick-filter" data-filter="education">تعليم</button>
+    <button class="quick-filter" data-filter="infra">بنية تحتية</button>
+    <button class="quick-filter" data-filter="transport">مواصلات</button>
+  </div>
+</section>
+
+<!-- شبكة المشروعات المحسنة -->
+<main class="projects-container">
+  <div class="projects-grid" id="projectsContainer">
+    <!-- سيتم ملؤها بالجافاسكريبت -->
+  </div>
+  
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">
+      <i class="fas fa-search"></i>
+    </div>
+    <h3>لا توجد مشروعات</h3>
+    <p>جرب تغيير الفلاتر للعثور على مشروعات أخرى</p>
+  </div>
+</main>
+
+<!-- فوتر -->
+<footer class="projects-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <i class="fas fa-hard-hat"></i>
+      <span>مشروعات مصر القومية</span>
+    </div>
+    <div class="footer-info">
+      <p>© 2026 -made by Adham Shata</p>
+   
+    </div>
+    <button class="scroll-top" id="scrollTop">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+  </div>
+</footer>
+
+<!-- البيانات -->
+<script src="js/data.js"></script>
+<!-- المشروعات -->
+<script src="js/Projects.js"></script>
+</body>
+</html>

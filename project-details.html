@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المشروع - منصة الاستثمار القومي</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project-details.css">
+</head>
+<body>
+
+    <!-- ===== نافبار ===== -->
+    <nav class="project-navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>منصة الاستثمار القومي</span>
+            </div>
+            <div class="nav-links">
+                <a href="welcome.html">
+                    <i class="fas fa-home"></i>
+                    الرئيسية
+                </a>
+                <a href="investments.html" class="active">
+                    <i class="fas fa-chart-pie"></i>
+                    الفرص الاستثمارية
+                </a>
+                <a href="map.html">
+                    <i class="fas fa-map-marked-alt"></i>
+                    خريطة المشاريع
+                </a>
+                <a href="governorate.html">
+                    <i class="fas fa-building"></i>
+                    المحافظات
+                </a>
+            </div>
+            <div class="user-menu" id="userMenu"></div>
+        </div>
+    </nav>
+
+    <!-- ===== محتوى الصفحة ===== -->
+    <main class="project-details-main">
+        <div class="container">
+            
+            <!-- زر العودة -->
+            <button class="back-button" onclick="window.history.back()">
+                <i class="fas fa-arrow-right"></i>
+                العودة للقائمة
+            </button>
+            
+            <!-- محتوى المشروع (هيتحمل بالجافاسكريبت) -->
+            <div id="projectContent" class="project-content">
+                <!-- هنا هتتحط البيانات -->
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- سكربتات -->
+    <script src="js/data.js"></script>
+    <script src="js/projects-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/project-details.js"></script>
+</body>
+</html>

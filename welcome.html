@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرحباً بك - منصة الاستثمار القومي</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/welcome.css">
+</head>
+<body>
+    
+    <!-- ===== نافبار كامل بالروابط ===== -->
+    <nav class="welcome-navbar">
+        <div class="container">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>منصة الاستثمار القومي</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="welcome.html" class="active">
+                        <i class="fas fa-home"></i>
+                        الرئيسية
+                    </a>
+                    <a href="investments.html">
+                        <i class="fas fa-chart-pie"></i>
+                        الفرص الاستثمارية
+                    </a>
+                    <a href="map.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        خريطة المشاريع
+                    </a>
+                    <a href="governorate.html?gov=cairo">
+                        <i class="fas fa-building"></i>
+                        المحافظات
+                    </a>
+                    <a href="Projects.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                 مشروعات مصر
+                    </a>
+            
+                </div>
+            </div>
+            
+            
+            
+            <div class="nav-right">
+                <div class="user-menu" id="userMenu">
+                    <!-- هيتم تعبئته بالجافاسكريبت -->
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ===== محتوى الصفحة ===== -->
+    <main>
+        <div class="container">
+            
+            <!-- ===== بطاقة الترحيب الشخصية ===== -->
+            <div class="welcome-hero">
+                <div class="welcome-hero-content">
+                    <h1 id="welcomeMessage">مرحباً بك في منصة الاستثمار</h1>
+                    <p id="investorSubtext">نحن سعداء بانضمامك إلى عائلة مستثمري مشروعات مصر القومية</p>
+                    <span class="investor-type" id="investorType"></span>
+                </div>
+            </div>
+            
+            <!-- ===== إحصائيات سريعة ===== -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i class="fas fa-hard-hat"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">+6000</span>
+                        <span class="stat-label">مشروع استثماري</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="investorsCount">2000</span>
+                        <span class="stat-label">مستثمر مسجل</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-coins"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">٢.٥</span>
+                        <span class="stat-label">مليار استثمارات</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ===== روابط سريعة للخدمات ===== -->
+            <div class="quick-actions">
+                <h2>ابدأ استثمارك الآن</h2>
+                <div class="action-grid">
+                    <a href="investments.html" class="action-card">
+                        <i class="fas fa-search"></i>
+                        <h3>استكشف الفرص</h3>
+                        <p>تصفح جميع المشروعات الاستثمارية في مختلف القطاعات</p>
+                    </a>
+                    <a href="map.html" class="action-card">
+                        <i class="fas fa-map"></i>
+                        <h3>خريطة المشاريع</h3>
+                        <p>شاهد المشروعات على خريطة مصر واستعرض المحافظات</p>
+                    </a>
+                    <a href="governorate.html?gov=cairo" class="action-card">
+                        <i class="fas fa-building"></i>
+                        <h3>المحافظات</h3>
+                        <p>استعرض المشروعات حسب المحافظة وتعرف على الإنجازات</p>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- ===== أحدث الفرص الاستثمارية ===== -->
+            <div class="latest-projects">
+                <div class="section-header">
+                    <h2>أحدث الفرص الاستثمارية</h2>
+                    <a href="investments.html" class="view-all">
+                        عرض الكل
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                <div class="projects-mini-grid" id="latestProjects">
+                    <!-- هيتم تعبئته بالجافاسكريبت -->
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- ===== سكربتات ===== -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/welcome.js"></script>
+    
+</body>
+</html>
